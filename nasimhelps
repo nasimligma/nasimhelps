@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PromptCraft - AI Prompt Generator</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0b1020;
+  color:#f5f5ff;
+}
+header {
+  padding:24px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #26304a;
+}
+.logo {font-size:25px;font-weight:bold;color:#a78bfa}
+header span {color:#aaa;font-size:13px}
+main {max-width:850px;margin:65px auto;padding:20px}
+.hero{text-align:center;margin-bottom:35px}
+.hero h1 {font-size:42px;margin-bottom:12px}
+.hero h1 b {color:#a78bfa}
+.hero p {color:#aab1c5;line-height:1.6}
+.panel {
+  background:#151d32;
+  border:1px solid #303b58;
+  padding:28px;
+  border-radius:18px;
+}
+label {display:block;margin:18px 0 9px;font-weight:bold}
+select,input,textarea {
+  width:100%;padding:14px;border-radius:9px;
+  border:1px solid #394563;background:#0d1426;
+  color:white;font-size:15px;
+}
+textarea {height:90px;resize:vertical}
+button {
+  border:0;border-radius:9px;padding:14px 20px;
+  font-size:15px;font-weight:bold;cursor:pointer;
+}
+.generate {
+  width:100%;margin-top:22px;
+  background:#8b5cf6;color:white;
+}
+.generate:hover {background:#7043d8}
+.output {margin-top:25px;display:none}
+.output textarea {height:180px;line-height:1.6}
+.copy {background:#283653;color:white;margin-top:12px}
+footer {text-align:center;color:#77809a;padding:30px;font-size:13px}
+@media(max-width:600px) {
+  .hero h1{font-size:32px}
+  main{margin:30px auto}
+  .panel{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ PromptCraft</div>
+  <span>YOUR AI PROMPT GENERATOR</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Create Better <b>AI Prompts</b></h1>
+    <p>Turn your ideas into powerful prompts for AI.
+    Simple, fast and completely free.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Build your prompt</h2>
+
+    <label for="category">Choose a category</label>
+    <select id="category">
+      <option value="student">Education & Studying</option>
+      <option value="coding">Programming & Coding</option>
+      <option value="writing">Writing & Content</option>
+      <option value="business">Business & Marketing</option>
+      <option value="creative">Creative Ideas</option>
+      <option value="general">General Assistant</option>
+    </select>
+
+    <label for="idea">What do you want AI to do?</label>
+    <textarea id="idea" placeholder="Example: Help me create a study timetable for my exams..."></textarea>
+
+    <label for="level">Choose your preferred detail level</label>
+    <select id="level">
+      <option value="simple">Simple and easy to understand</option>
+      <option value="detailed">Detailed and professional</option>
+      <option value="expert">Advanced and comprehensive</option>
+    </select>
+
+    <button class="generate" onclick="generatePrompt()">✦ Generate My Prompt</button>
+
+    <div class="output" id="output">
+      <h3>Your generated prompt</h3>
+      <textarea id="result" readonly></textarea>
+      <button class="copy" onclick="copyPrompt()">Copy Prompt</button>
+      <p id="message" style="color:#a78bfa"></p>
+    </div>
+  </section>
+</main>
+
+<footer>PromptCraft © 2026 · Built to make AI easier for everyone.</footer>
+
+<script>
+function generatePrompt() {
+  const idea = document.getElementById("idea").value.trim();
+  const category = document.getElementById("category").value;
+  const level = document.getElementById("level").value;
+
+  if (!idea) {
+    alert("Please enter what you want AI to do!");
+    return;
+  }
+
+  const roles = {
+    student:"an expert and friendly teacher",
+    coding:"an experienced software developer",
+    writing:"a professional writer and editor",
+    business:"an experienced business and marketing consultant",
+    creative:"a creative ideas expert",
+    general:"a helpful and knowledgeable AI assistant"
+  };
+
+  const details = {
+    simple:"Keep the response simple, clear and easy to understand.",
+    detailed:"Provide a detailed, well-organized and practical response.",
+    expert:"Provide a comprehensive, professional response with examples and useful insights."
+  };
+
+  const prompt = `Act as ${roles[category]}.
+
+YOUR TASK:
+${idea}
+
+INSTRUCTIONS:
+${details[level]}
+
+Give an accurate, useful and well-structured answer. Use headings and examples where appropriate.`;
+
+  document.getElementById("result").value = prompt;
+  document.getElementById("output").style.display = "block";
+  document.getElementById("message").textContent = "";
+}
+
+function copyPrompt() {
+  const result = document.getElementById("result");
+  navigator.clipboard.writeText(result.value).then(() => {
+    document.getElementById("message").textContent =
+      "✓ Prompt copied! Paste it into Claude or ChatGPT.";
+  }).catch(() => {
+    result.select();
+    document.execCommand("copy");
+    document.getElementById("message").textContent = "Prompt copied!";
+  });
+}
+</script>
+
+</body>
+</html>
